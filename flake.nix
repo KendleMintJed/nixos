@@ -39,7 +39,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixcord = {
-      url = "github:kaylorben/nixcord";
+      url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     septabee = {
@@ -50,7 +50,6 @@
       url = "github:pdfrg/must";
       flake = false;
     };
-    affinity.url = "github:mrshmllow/affinity-nix";
     rcheck.url = "git+ssh://git@github.com/KendleMintJed/rcheck.git";
 
     # theme
@@ -82,13 +81,6 @@
       url = "github:noctalia-dev/community-palettes";
       flake = false;
     };
-  };
-
-  nixConfig = {
-    extra-substituters = ["https://cache.forall.systems"];
-    extra-trusted-public-keys = [
-      "cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI="
-    ];
   };
 
   outputs = inputs: let

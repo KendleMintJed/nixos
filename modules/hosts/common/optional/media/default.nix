@@ -8,9 +8,11 @@
     };
 
     imports = with self.nixosModules; [
-      affinity
       concord
+      gimp
+      inkscape
       must
+      scribus
       septabee
     ];
   };

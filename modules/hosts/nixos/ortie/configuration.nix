@@ -18,7 +18,10 @@
         inputRemapper.enable = true;
       };
 
-      media.autoEnable = true;
+      media = {
+        autoEnable = true;
+        concord.enable = false;
+      };
       games.autoEnable = true;
     };
 

@@ -21,6 +21,7 @@
         discord.equicord.enable = true;
         config = {
           themeLinks = ["https://catppuccin.github.io/discord/dist/catppuccin-mocha-blue.theme.css"];
+          enabledThemeLinks = ["https://catppuccin.github.io/discord/dist/catppuccin-mocha-blue.theme.css"];
           plugins = {
             accountPanelServerProfile.enable = true;
             addAttachments.enable = true;
@@ -46,7 +47,6 @@
             fixCodeblockGap.enable = true;
             fixImagesQuality.enable = true;
             fixSpotifyEmbeds.enable = true;
-            fixYoutubeEmbeds.enable = true;
             forceOwnerCrown.enable = true;
             friendInvites.enable = true;
             fullSearchContext.enable = true;
@@ -125,7 +125,6 @@
             volumeBooster.enable = true;
             webKeybinds.enable = true;
             webScreenShareFixes.enable = true;
-            youtubeAdblock.enable = true;
           };
         };
       };
