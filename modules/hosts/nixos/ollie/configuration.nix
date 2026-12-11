@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.ollieConfig = {...}: {
+  flake.nixosModules.ollieConfig = {pkgs, ...}: {
     imports = with self.nixosModules; [
       inputs.nixos-hardware.nixosModules.dell-precision-5560
 
@@ -30,5 +30,10 @@
         size = 32 * 1024;
       }
     ];
+
+    powerManagement.resumeCommands = ''
+      ${pkgs.kmod}/bin/modprobe -r iwlmvm iwlwifi &&
+        ${pkgs.kmod}/bin/modprobe iwlwifi
+    '';
   };
 }
