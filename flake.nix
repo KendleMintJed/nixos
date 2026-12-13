@@ -58,7 +58,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     catppuccin-gtk = {
-      url = "git+https://github.com/VanillaDaFur/catppuccin-gtk.git?submodules=1";
+      url = "git+https://github.com/VanillaDaFur/catppuccin-gtk?submodules=1";
       flake = false;
     };
     catppuccin-yazi = {
