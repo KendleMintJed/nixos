@@ -3,6 +3,7 @@
     imports = with self.homeModules; [
       desktop
       media
+      vscode
     ];
   };
 }

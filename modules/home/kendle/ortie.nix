@@ -5,6 +5,9 @@
       optionals
     ];
 
-    optionals.media.autoEnable = true;
+    optionals = {
+      vscode.enable = true;
+      media.autoEnable = true;
+    };
   };
 }
