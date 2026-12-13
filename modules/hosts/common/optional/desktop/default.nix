@@ -34,6 +34,7 @@
         mpv
         nsxiv
         kdePackages.dolphin
+        kdePackages.kio-admin
         yubioath-flutter
         keepassxc
         proton-vpn
