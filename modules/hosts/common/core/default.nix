@@ -47,6 +47,10 @@
         tldr
         eza
         wget
+        zip
+        unzip
+        htop
+        btop
       ]);
 
     system.stateVersion = "25.05";
