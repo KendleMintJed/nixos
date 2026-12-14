@@ -22,6 +22,7 @@
       fonts
       sddm
       niri
+      noctalia
       xdg
     ];
 

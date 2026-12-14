@@ -15,15 +15,10 @@
     config = lib.mkIf config.optionals.desktop.niri.enable {
       services.logind.settings.Login.HandlePowerKey = "ignore";
 
-      programs = with self.packages.${system}; {
+      programs = {
         niri = {
           enable = true;
-          package = niri;
-        };
-
-        noctalia = {
-          enable = true;
-          package = noctalia;
+          package = self.packages.${system}.niri;
         };
 
         xwayland.enable = true;
