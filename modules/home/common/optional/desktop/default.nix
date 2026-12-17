@@ -11,6 +11,7 @@
       gtk
       qt
       xdg
+      keepassxc
       seafile
     ];
   };

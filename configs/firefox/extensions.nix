@@ -4,5 +4,6 @@
       sponsorblock
       firefox-color
       stylus
+      keepassxc-browser
     ];
 }
