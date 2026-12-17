@@ -44,6 +44,7 @@
         obsidian
         anki
         heroic
+        seafile-client
       ]);
 
       hardware.graphics = {
