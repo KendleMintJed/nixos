@@ -1,6 +1,6 @@
 {...}: {
   flake.configs.firefoxModules.settings = {...}: {
-    "webgl.disabled" = false;
+    "webgl.prompt" = false;
     "privacy.resistFingerprinting" = false;
     "privacy.fingerprintingProtection.override" = "+AllTargets, -CSSPrefersColorScheme";
     "privacy.clearOnShutdown_v2.browsingHistoryAndDownloads" = false;
