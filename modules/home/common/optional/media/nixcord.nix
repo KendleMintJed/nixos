@@ -20,7 +20,10 @@
 
       programs.nixcord = {
         enable = true;
-        discord.equicord.enable = true;
+        discord.electron = {
+          enable = true;
+          clientMod = "equicord";
+        };
         config = {
           themeLinks = ["https://catppuccin.github.io/discord/dist/catppuccin-mocha-blue.theme.css"];
           enabledThemeLinks = ["https://catppuccin.github.io/discord/dist/catppuccin-mocha-blue.theme.css"];
