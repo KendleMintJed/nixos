@@ -18,14 +18,32 @@
         enable = true;
         autostart = true;
         settings = {
+          General = {
+            ConfigVersion = 2;
+            MinimizeAfterUnlock = true;
+          };
+
+          Browser = {
+            AllowExpiredCredentials = true;
+            CustomProxyLocation = "";
+            Enabled = true;
+          };
+
           GUI = {
             ApplicationTheme = "classic";
-            MinimizeOnStartup = true;
+            MinimizeOnClose = true;
+            # MinimizeOnStartup = true;
+            MinimizeToTray = true;
+            ShowTrayIcon = true;
+            TrayIconAppearance = "colorful";
           };
-          Browser = {
-            Enabled = true;
-            AllowExpiredCredentials = true;
+
+          PasswordGenerator = {
+            AdditionalChars = "";
+            ExcludedChars = "";
+            Length = 32;
           };
+
           Security.IconDownloadFallback = true;
         };
       };
