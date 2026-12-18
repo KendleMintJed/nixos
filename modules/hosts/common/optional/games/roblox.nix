@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.games.roblox;
+  in {
     options.optionals.games.roblox = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
 
     imports = [inputs.nix-flatpak.nixosModules.nix-flatpak];
 
-    config = lib.mkIf config.optionals.games.roblox.enable {
+    config = lib.mkIf cfg.enable {
       services.flatpak = {
         enable = true;
         packages = ["org.vinegarhq.Sober"];

@@ -5,7 +5,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop;
+  in {
     options.optionals.desktop = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -26,9 +28,9 @@
       xdg
     ];
 
-    config = lib.mkIf config.optionals.desktop.enable {
-      nixpkgs.config.allowUnfree = lib.mkIf config.optionals.desktop.defaultApps.enable true;
-      environment.systemPackages = lib.mkIf config.optionals.desktop.defaultApps.enable (with pkgs; [
+    config = lib.mkIf cfg.enable {
+      nixpkgs.config.allowUnfree = lib.mkIf cfg.defaultApps.enable true;
+      environment.systemPackages = lib.mkIf cfg.defaultApps.enable (with pkgs; [
         self.packages.${system}.ghostty
 
         wl-clipboard

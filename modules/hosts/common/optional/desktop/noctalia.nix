@@ -4,7 +4,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.noctalia;
+  in {
     options.optionals.desktop.noctalia = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.noctalia.enable {
+    config = lib.mkIf cfg.enable {
       programs.noctalia = {
         enable = true;
         systemd.enable = true;

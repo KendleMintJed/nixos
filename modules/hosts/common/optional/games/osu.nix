@@ -4,7 +4,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.games.osu;
+  in {
     options.optionals.games.osu = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,6 +14,6 @@
       };
     };
 
-    config.environment.systemPackages = lib.mkIf config.optionals.games.osu.enable [pkgs.osu-lazer-bin];
+    config.environment.systemPackages = lib.mkIf cfg.enable [pkgs.osu-lazer-bin];
   };
 }

@@ -4,7 +4,9 @@
     config,
     pkgs,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.qt;
+  in {
     options.optionals.desktop.qt = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.qt.enable {
+    config = lib.mkIf cfg.enable {
       qt = let
         variant = "mocha";
         accent = "blue";

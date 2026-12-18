@@ -4,7 +4,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.niri;
+  in {
     options.optionals.desktop.niri = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.niri.enable {
+    config = lib.mkIf cfg.enable {
       services.logind.settings.Login.HandlePowerKey = "ignore";
 
       programs = {

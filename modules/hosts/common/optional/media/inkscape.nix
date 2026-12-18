@@ -4,7 +4,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.media.inkscape;
+  in {
     options.optionals.media.inkscape = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.media.inkscape.enable {
+    config = lib.mkIf cfg.enable {
       environment.systemPackages = [pkgs.inkscape];
     };
   };

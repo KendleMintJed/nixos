@@ -4,7 +4,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.media.must;
+  in {
     options.optionals.media.must = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,6 +14,6 @@
       };
     };
 
-    config.environment.systemPackages = lib.mkIf config.optionals.media.must.enable [self.packages.${system}.must];
+    config.environment.systemPackages = lib.mkIf cfg.enable [self.packages.${system}.must];
   };
 }

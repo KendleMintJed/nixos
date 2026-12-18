@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.hardware.nvidia;
+  in {
     options.optionals.hardware.nvidia = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -19,18 +21,18 @@
       };
     };
 
-    config = lib.mkIf config.optionals.hardware.nvidia.enable {
+    config = lib.mkIf cfg.enable {
       services.xserver.videoDrivers = ["nvidia"];
       hardware.nvidia = {
         modesetting.enable = true;
         open = false;
-        prime = lib.mkIf config.optionals.hardware.nvidia.laptop {
+        prime = lib.mkIf cfg.laptop {
           offload = {
             enable = true;
             enableOffloadCmd = true;
           };
         };
-        package = with config.optionals.hardware.nvidia; (lib.mkIf (package != null) package);
+        package = lib.mkIf (cfg.package != null) cfg.package;
       };
     };
   };

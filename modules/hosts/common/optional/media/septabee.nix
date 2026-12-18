@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.media.septabee;
+  in {
     options.optionals.media.septabee = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
 
     imports = [inputs.septabee.nixosModules.default];
 
-    config = lib.mkIf config.optionals.media.septabee.enable {
+    config = lib.mkIf cfg.enable {
       programs.septabee.enable = true;
     };
   };

@@ -4,7 +4,9 @@
     config,
     pkgs,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.xdg;
+  in {
     options.optionals.desktop.xdg = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.xdg.enable {
+    config = lib.mkIf cfg.enable {
       xdg.portal = {
         enable = true;
         extraPortals = with pkgs; [

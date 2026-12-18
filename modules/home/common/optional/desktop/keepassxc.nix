@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.keepassxc;
+  in {
     options.optionals.desktop.keepassxc = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -11,7 +13,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.keepassxc.enable {
+    config = lib.mkIf cfg.enable {
       xdg.autostart.enable = true;
 
       programs.keepassxc = {

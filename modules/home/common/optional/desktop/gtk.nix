@@ -5,7 +5,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.gtk;
+  in {
     options.optionals.desktop.gtk = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.gtk.enable {
+    config = lib.mkIf cfg.enable {
       gtk = let
         themeName = "catppuccin-mocha-blue-standard";
         catppuccin-gtk = self.packages.${system}.catppuccin-gtk;

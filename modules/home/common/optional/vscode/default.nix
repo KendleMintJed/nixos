@@ -9,7 +9,9 @@
     host,
     lib,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.vscode;
+  in {
     options.optionals.vscode = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -17,7 +19,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.vscode.enable {
+    config = lib.mkIf cfg.enable {
       nixpkgs = {
         config.allowUnfree = true;
         overlays = [inputs.nix-vscode-extensions.overlays.default];
@@ -46,12 +48,9 @@
           )
           self.configs.vscodeProfiles;
       };
-      home = {
-        sessionVariables.NIXOS_OZONE_WL = "1";
-        packages = with pkgs; [
-          nixd
-        ];
-      };
+      home.packages = with pkgs; [
+        nixd
+      ];
     };
   };
 }

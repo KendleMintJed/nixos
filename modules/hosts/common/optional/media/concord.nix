@@ -4,7 +4,9 @@
     config,
     system,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.media.concord;
+  in {
     options.optionals.media.concord = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config.environment.systemPackages = lib.mkIf config.optionals.media.concord.enable [
+    config.environment.systemPackages = lib.mkIf cfg.enable [
       self.packages.${system}.concord-tui
     ];
   };

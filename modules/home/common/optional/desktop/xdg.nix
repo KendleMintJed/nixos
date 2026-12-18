@@ -5,7 +5,9 @@
     pkgs,
     system,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.xdg;
+  in {
     options.optionals.desktop.xdg = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.xdg.enable {
+    config = lib.mkIf cfg.enable {
       xdg = let
         ghosttyExe = lib.getExe self.packages.${system}.ghostty;
       in {

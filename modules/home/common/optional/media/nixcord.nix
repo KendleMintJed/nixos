@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.media.nixcord;
+  in {
     options.optionals.media.nixcord = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
 
     imports = [inputs.nixcord.homeModules.nixcord];
 
-    config = lib.mkIf config.optionals.media.nixcord.enable {
+    config = lib.mkIf cfg.enable {
       nixpkgs.config.allowUnfree = true;
 
       programs.nixcord = {

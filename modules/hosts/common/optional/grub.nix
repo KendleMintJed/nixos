@@ -4,7 +4,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.grub;
+  in {
     options.optionals.grub = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -16,7 +18,7 @@
       };
     };
 
-    config.boot.loader = lib.mkIf config.optionals.grub.enable {
+    config.boot.loader = lib.mkIf cfg.enable {
       efi.canTouchEfiVariables = true;
       efi.efiSysMountPoint = "/boot";
 
@@ -24,7 +26,7 @@
         enable = true;
         device = "nodev";
         efiSupport = true;
-        useOSProber = config.optionals.grub.useOSProber;
+        useOSProber = cfg.useOSProber;
 
         theme = pkgs.stdenv.mkDerivation {
           pname = "distro-grub-themes";

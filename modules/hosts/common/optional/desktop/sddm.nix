@@ -5,7 +5,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.sddm;
+  in {
     options.optionals.desktop.sddm = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.sddm.enable {
+    config = lib.mkIf cfg.enable {
       environment.systemPackages = [pkgs.catppuccin-cursors.mochaDark];
 
       services.displayManager.sddm = {

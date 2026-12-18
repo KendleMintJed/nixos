@@ -5,7 +5,9 @@
     lib,
     system,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.media.firefox;
+  in {
     options.optionals.media.firefox = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.media.firefox.enable {
+    config = lib.mkIf cfg.enable {
       programs.librewolf = self.configs.firefox {inherit pkgs lib system;};
 
       home.file.stylus-storage = {

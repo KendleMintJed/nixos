@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.hardware.laptop;
+  in {
     options.optionals.hardware.laptop = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -11,7 +13,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.hardware.laptop.enable {
+    config = lib.mkIf cfg.enable {
       services.upower.enable = true;
       hardware.bluetooth = {
         enable = true;

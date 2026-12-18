@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.games.steam;
+  in {
     options.optionals.games.steam = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -11,7 +13,7 @@
       };
     };
 
-    config.programs.steam = lib.mkIf config.optionals.games.steam.enable {
+    config.programs.steam = lib.mkIf cfg.enable {
       enable = true;
       gamescopeSession.enable = true;
     };

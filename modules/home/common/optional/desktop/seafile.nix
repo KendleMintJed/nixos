@@ -4,7 +4,9 @@
     config,
     pkgs,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.seafile;
+  in {
     options.optionals.desktop.seafile = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -12,7 +14,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.seafile.enable {
+    config = lib.mkIf cfg.enable {
       xdg.autostart = {
         enable = true;
         entries = [

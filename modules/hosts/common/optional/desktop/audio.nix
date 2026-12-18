@@ -3,7 +3,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.audio;
+  in {
     options.optionals.desktop.audio = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -11,7 +13,7 @@
       };
     };
 
-    config = lib.mkIf config.optionals.desktop.audio.enable {
+    config = lib.mkIf cfg.enable {
       services.pipewire = {
         enable = true;
         audio.enable = true;

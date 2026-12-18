@@ -5,7 +5,9 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    cfg = config.optionals.desktop.fonts;
+  in {
     options.optionals.desktop.fonts = {
       enable = lib.mkOption {
         type = lib.types.bool;
@@ -13,7 +15,7 @@
       };
     };
 
-    config.fonts = lib.mkIf config.optionals.desktop.fonts.enable {
+    config.fonts = lib.mkIf cfg.enable {
       packages = with pkgs; [
         noto-fonts
         nerd-fonts.jetbrains-mono
