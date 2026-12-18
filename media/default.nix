@@ -10,6 +10,7 @@
         wallpaper = ./wallpaper.svg;
         avatar = ./avatar.jpg;
         librewolfCatppuccin = ./librewolf-catppuccin.svg;
+        discordTransparentTheme = ./discord-transparent.theme.css;
       };
     };
   };

@@ -1,0 +1,81 @@
+/**
+ * @name Translucence
+ * @description Translucent theme for Sunbird
+ * @author alex
+ * @version 1.0.0
+ * @mode dark
+ */
+
+:root {
+    --app-frame-background: rgb(0 0 0 / 0%);
+
+    --bg-primary: rgb(30 30 46 / 20%);
+    --bg-secondary: var(--bg-primary);
+    --bg-tertiary: var(--bg-primary);
+
+    --bg-elevated: rgb(30 30 46 / 95%);
+    --modal-background: var(--bg-elevated);
+
+    --background-primary: var(--bg-primary);
+    --background-secondary: var(--bg-secondary);
+    --background-secondary-alt: var(--bg-secondary);
+    --background-tertiary: var(--bg-tertiary);
+    --background-floating: var(--bg-elevated);
+}
+
+@shader background {
+
+    const FOCUS_Y: f32 = 0.60;
+    const BRIGHTNESS: f32 = 0.70;
+    const SHARPEN: f32 = 0.15;
+    const SHADER_ALPHA: f32 = 0.20;
+
+    fn cubicW(t: f32) -> vec4f {
+        let t2 = t * t;
+        let t3 = t2 * t;
+        return vec4f(
+            -0.5 * t3 + t2 - 0.5 * t,
+            1.5 * t3 - 2.5 * t2 + 1.0,
+            -1.5 * t3 + 2.0 * t2 + 0.5 * t,
+            0.5 * t3 - 0.5 * t2
+        );
+    }
+
+    fn sampleSmooth(uv: vec2f) -> vec3f {
+        let q = uv * sunbird_image_size() - vec2f(0.5);
+        let i = vec2i(floor(q));
+        let f = q - floor(q);
+        let wx = cubicW(f.x);
+        let wy = cubicW(f.y);
+        var acc = vec3f(0.0);
+        for (var y = 0; y < 4; y += 1) {
+            var row = vec3f(0.0);
+            for (var x = 0; x < 4; x += 1) {
+                row += sunbird_image_texel(i + vec2i(x - 1, y - 1)).rgb * wx[x];
+            }
+            acc += row * wy[y];
+        }
+        return acc;
+    }
+
+    fn pictureUV(px: vec2f) -> vec2f {
+        let size = sunbird_image_size();
+        let scale = max(sunbird.resolution.x / size.x, sunbird.resolution.y / size.y);
+        let visible = sunbird.resolution / (size * scale);
+        let cy = clamp(FOCUS_Y, visible.y * 0.5, 1.0 - visible.y * 0.5);
+        return sunbird_cover(px) + vec2f(0.0, cy - 0.5);
+    }
+
+    @fragment
+    fn main(
+        @builtin(position) pos: vec4f
+    ) -> @location(0) vec4f {
+        let uv = pictureUV(pos.xy);
+        var col = sampleSmooth(uv);
+        let soft = sunbird_image(uv).rgb;
+        col = max(col + (col - soft) * SHARPEN, vec3f(0.0));
+        col *= BRIGHTNESS;
+
+        return vec4f(clamp(col, vec3f(0.0), vec3f(1.0)), SHADER_ALPHA);
+    }
+}

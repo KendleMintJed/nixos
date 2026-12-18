@@ -36,6 +36,7 @@
         matches = [
           {app-id = "^com\\.mitchellh\\.ghostty$";}
           {app-id = "dev.noctalia.Noctalia";}
+          {app-id = "^com.discord.libdiscord$";}
         ];
         background-effect.blur = true;
         draw-border-with-background = false;
